@@ -49,7 +49,10 @@ def main() -> None:
     db = SessionLocal()
     try:
         for e in entries:
-            path = (manifest.parent / e["file"]).resolve()
+            file_path = Path(e["file"])
+            path = (manifest.parent / file_path).resolve()
+            if not path.exists():
+                path = (ROOT / file_path).resolve()
             if not path.exists():
                 print(f"SKIP  {e['title']}: file not found ({path})")
                 continue
