@@ -1,0 +1,2 @@
+# Local multilingual embeddings (Kiswahili + English). Large download (torch).
+sentence-transformers>=2.7

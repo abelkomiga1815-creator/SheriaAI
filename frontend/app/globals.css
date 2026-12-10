@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 248 250 252;        /* slate-50 */
+    --surface: 255 255 255;   /* white */
+    --text: 15 23 42;         /* slate-900 */
+    --text-muted: 100 116 139; /* slate-500 */
+    --border: 226 232 240;    /* slate-200 */
+    --primary: 30 58 138;     /* navy-900-ish */
+    --primary-hover: 30 64 175; /* navy-800-ish */
+    --primary-soft: 239 246 255; /* blue-50 */
+    --accent: 59 130 246;     /* blue-500 */
+    --accent-soft: 219 234 254; /* blue-100 */
+    --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  }
+
+  .dark {
+    --bg: 15 23 42;           /* slate-900 */
+    --surface: 30 41 59;      /* slate-800 */
+    --text: 248 250 252;      /* slate-50 */
+    --text-muted: 148 163 184; /* slate-400 */
+    --border: 51 65 85;       /* slate-700 */
+    --primary: 59 130 246;    /* blue-500 (pops on dark) */
+    --primary-hover: 96 165 250; /* blue-400 */
+    --primary-soft: 30 41 59; /* slate-800 */
+    --accent: 96 165 250;     /* blue-400 */
+    --accent-soft: 30 41 59;  /* slate-800 */
+    --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.15);
+  }
+
+  html {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+  }
+
+  body {
+    @apply bg-chalk text-ink font-sans antialiased;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+  }
+
+  .dark body {
+    @apply bg-slate-900 text-slate-50;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .prose-legal p {
+    @apply mb-3 leading-7;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-5 mb-3 space-y-1;
+  }
+  .prose-legal table {
+    @apply mb-3;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ease-smooth disabled:opacity-50 disabled:pointer-events-none border border-transparent;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-navyDark shadow-soft;
+  }
+  .btn-primary-text {
+    @apply btn bg-surface text-navy border border-line hover:bg-navySoft;
+  }
+  .btn-quiet {
+    @apply btn border border-line bg-surface text-ink hover:bg-navySoft hover:text-navy;
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-800 border border-red-100 hover:bg-red-100;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm focus:border-blue focus:ring-1 focus:ring-blue outline-none transition-colors;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-soft;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold border;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ease-smooth;
+  }
+  .sidebar-link-active {
+    @apply bg-navySoft text-navy border-r-2 border-navy;
+  }
+
+  .message-bubble {
+    @apply rounded-2xl px-4 py-3 text-sm leading-6 max-w-[82%];
+  }
+  .bubble-user {
+    @apply message-bubble bg-navy text-white;
+  }
+  .bubble-assistant {
+    @apply message-bubble bg-surface border border-line text-ink shadow-soft;
+  }
+
+  .glass-bar {
+    @apply backdrop-blur-md bg-surface/80 border-b border-line;
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border) / 0.5) transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--border) / 0.55);
+    border-radius: 3px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--text-muted));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

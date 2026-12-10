@@ -1,0 +1,48 @@
+{
+  "_note": "Copy to manifest.json. Only list documents you have VERIFIED against an authoritative source (spec section 30).",
+  "documents": [
+    {
+      "title": "Constitution of the United Republic of Tanzania",
+      "short_name": "Katiba 1977",
+      "year": 1977,
+      "status": "CURRENT",
+      "document_type": "CONSTITUTION",
+      "jurisdiction": "TANZANIA",
+      "language": "EN",
+      "domain": "constitutional",
+      "source_authority": "FILL IN: official publisher",
+      "source_url": "FILL IN: official URL",
+      "version_label": "FILL IN: e.g. as amended to <date>",
+      "effective_from": "1977-04-26",
+      "file": "constitution/constitution_1977/constitution_1977.pdf"
+    },
+    {
+      "title": "Proposed Constitution of the United Republic of Tanzania",
+      "short_name": "Katiba Inayopendekezwa 2014",
+      "year": 2014,
+      "status": "PROPOSED",
+      "document_type": "CONSTITUTION",
+      "jurisdiction": "TANZANIA",
+      "language": "EN",
+      "domain": "constitutional",
+      "source_authority": "FILL IN: official publisher",
+      "source_url": "FILL IN: official URL",
+      "version_label": "2014 proposed text",
+      "file": "constitution/proposed_constitution_2014/proposed_constitution_2014.pdf"
+    },
+    {
+      "title": "Articles of Union between Tanganyika and Zanzibar",
+      "short_name": "Hati za Muungano 1964",
+      "year": 1964,
+      "status": "CURRENT",
+      "document_type": "UNION",
+      "jurisdiction": "TANZANIA",
+      "language": "EN",
+      "domain": "union",
+      "source_authority": "FILL IN: official publisher",
+      "source_url": "FILL IN: official URL",
+      "version_label": "FILL IN",
+      "file": "union/articles_of_union.pdf"
+    }
+  ]
+}
